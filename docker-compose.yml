@@ -1,0 +1,23 @@
+services:
+  dev-db:
+    image: mysql:8.4
+    container_name: mysql-dev-container
+    restart: always
+    ports:
+      - "${MYSQL_DEV_PORT}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_DEV_ROOT_PASS}
+      MYSQL_USER: ${MYSQL_DEV_USER}
+      MYSQL_PASSWORD: ${MYSQL_DEV_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DEV_DB_NAME}
+    volumes:
+      - mysql_dev_data:/var/lib/mysql
+    networks:
+      - app-network
+
+volumes:
+  mysql_dev_data:
+
+networks:
+  app-network:
+    driver: bridge
